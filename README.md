@@ -15,13 +15,13 @@
 
 Эффект на каждый аудиоблок:
 
-- `ALU` — performs dummy float iterations (0..100 → 0..4000);
-- `MEM` — reads from the ZDL arena (0..100 → 0..4000 floats);
-- `Stride` — step through the arena, 1..32 floats (32 floats = 128 bytes, one L2 line);
-- `Write` — turns part of those reads into writes, increasing writeback pressure;
-- `Mix` — mixes the internal residue into the output. Leave it at 0 if you only need load and want clean sound.
+- `ALU` — фиктивные операции с плавающей точкой, 0..100 → 0..4000 итераций;
+- `MEM` — чтение из арены ZDL, 0..100 → 0..4000 чисел;
+- `Stride` — шаг по арене, 1..32 числа (32 числа = 128 байт, одна линия L2);
+- `Write` — часть чтений превращается в записи, увеличивая давление на writeback;
+- `Mix` — добавляет внутренний остаток в звук. Оставьте 0, если нужна только нагрузка и чистый звук.
 
-The first four knobs create load. The fifth knob only makes the effect audible.
+Первые четыре ручки создают нагрузку, пятая только делает эффект слышимым.
 
 ## Как пользоваться
 
