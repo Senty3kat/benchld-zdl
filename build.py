@@ -82,6 +82,9 @@ def main():
     ZDL_OUT.mkdir(exist_ok=True)
     target = ZDL_OUT / (name + ".ZDL")
     shutil.copy2(out, target)
+    preview = HERE / (name + ".png")
+    if preview.exists():
+        shutil.copy2(preview, ZDL_OUT / (name + ".png"))
     print(f"{out} -> {target}")
 
 

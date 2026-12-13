@@ -2,9 +2,9 @@
   "effect_name": "BenchLd",
   "comment": "Real-time load benchmark: ALU, memory touches, stride and write knobs. fxid 550.",
   "gid": 6,
-  "fxid": 550,
-  "fxid_comment": "550 free in local manifests.",
-  "fxid_version": "0.03",
+  "fxid": 553,
+  "fxid_comment": "553 is free; 550 was used by old DLL probes.",
+  "fxid_version": "0.04",
   "flags_byte": 1,
   "dsp_cost": 20.0,
   "params": [
