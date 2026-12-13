@@ -1,0 +1,19 @@
+{
+  "effect_name": "BenchLd",
+  "comment": "Real-time load benchmark: ALU, memory touches, stride and write knobs. fxid 550.",
+  "gid": 6,
+  "fxid": 550,
+  "fxid_comment": "550 free in local manifests.",
+  "fxid_version": "0.01",
+  "flags_byte": 1,
+  "dsp_cost": 20.0,
+  "params": [
+    {"name": "ALU", "max": 100, "default": 0, "comment": "Dummy ALU iterations per audio block, 0..4000."},
+    {"name": "MEM", "max": 100, "default": 0, "comment": "Arena float touches per block, 0..4000."},
+    {"name": "Stride", "max": 32, "default": 1, "comment": "Float stride through the arena buffer. 32 floats = 128 bytes."},
+    {"name": "Write", "max": 100, "default": 0, "comment": "Write pressure: higher values write more touched floats."},
+    {"name": "Mix", "max": 100, "default": 0, "comment": "Audible benchmark residue mixed into the output."}
+  ],
+  "audio_func_name": "Fx_MOD_BenchLd",
+  "audio_nop": false
+}

@@ -1,0 +1,5 @@
+*.obj
+compiler.opt
+linker.cmd
+__pycache__/
+*.pyc
