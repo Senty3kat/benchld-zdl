@@ -4,7 +4,7 @@
   "gid": 6,
   "fxid": 553,
   "fxid_comment": "553 is free; 550 was used by old DLL probes.",
-  "fxid_version": "0.04",
+  "fxid_version": "0.06",
   "flags_byte": 1,
   "dsp_cost": 20.0,
   "params": [

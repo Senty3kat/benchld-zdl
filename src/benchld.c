@@ -37,7 +37,9 @@ void BENCHLD_AUDIO_FUNC(unsigned int *ctx)
     uintptr_t base, end;
     BlState *st;
     volatile float *buf;
+    volatile float *wbuf;
     uint32_t cap, alu, mem, stride, write_thresh, idx, j;
+    uint32_t read_cap, write_cap, widx, write_count;
     float acc, sum, mix, residue;
     float alu_ui, mem_ui, stride_ui, write_ui, mix_ui;
     int i;
@@ -66,13 +68,13 @@ void BENCHLD_AUDIO_FUNC(unsigned int *ctx)
     mix_ui = bl_ui(params[BENCHLD_MIX_SLOT], 0.0f);
 
     alu = (uint32_t)(int32_t)(alu_ui + 0.5f);
-    mem = (uint32_t)(int32_t)(mem_ui + 0.5f);
+    mem = (uint32_t)(int32_t)(mem_ui * 2.0f + 0.5f);
     stride = (uint32_t)(int32_t)(stride_ui * 0.01f + 0.5f);
     write_thresh = (uint32_t)(int32_t)(write_ui + 0.5f);
     mix = mix_ui * 0.01f;
 
     if (alu > 4000u) alu = 4000u;
-    if (mem > 4000u) mem = 4000u;
+    if (mem > 8000u) mem = 8000u;
     if (stride < 1u) stride = 1u;
     if (stride > 40u) stride = 40u;
     if (write_thresh > 100u) write_thresh = 100u;
@@ -81,6 +83,9 @@ void BENCHLD_AUDIO_FUNC(unsigned int *ctx)
 
     buf = (volatile float *)(void *)(base + sizeof(BlState));
     cap = (uint32_t)((end - base - sizeof(BlState)) >> 2);
+    read_cap = cap >> 1;
+    write_cap = cap - read_cap;
+    wbuf = buf + read_cap;
 
     acc = st->acc;
     sum = 0.0f;
@@ -91,13 +96,18 @@ void BENCHLD_AUDIO_FUNC(unsigned int *ctx)
 
     idx = 0u;
     for (j = 0u; j < mem; j++) {
-        float v = buf[idx];
-        sum += v;
-        if ((j & 31u) < write_thresh) {
-            buf[idx] = v + acc * 0.000001f;
-        }
+        sum += buf[idx];
         idx += stride;
-        if (idx >= cap) idx -= cap;
+        if (idx >= read_cap) idx -= read_cap;
+    }
+
+    /* Write stress: dirty one 32-byte line per step in a separate buffer. */
+    write_count = write_thresh * 41u;
+    widx = 0u;
+    for (j = 0u; j < write_count; j++) {
+        wbuf[widx] = sum + (float)(j & 15u) + 1.0f;
+        widx += 8u;
+        if (widx >= write_cap) widx -= write_cap;
     }
 
     st->acc = acc + sum * 0.000001f;
