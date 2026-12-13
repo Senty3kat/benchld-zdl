@@ -4,7 +4,7 @@
   "gid": 6,
   "fxid": 550,
   "fxid_comment": "550 free in local manifests.",
-  "fxid_version": "0.02",
+  "fxid_version": "0.03",
   "flags_byte": 1,
   "dsp_cost": 20.0,
   "params": [
